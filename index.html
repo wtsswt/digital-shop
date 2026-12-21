@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="像素风互动项目导航，点击杂货铺里的物件浏览校园工具、数学实验、物理仿真和小游戏。">
+<title>数字杂货铺 · swt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#190f1b;color:#fff2cc;font:16px system-ui,"PingFang SC",sans-serif;position:relative}
+button,a,input{color:inherit;font:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+main{height:100dvh;overflow:auto;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+#room{position:relative;width:max(100%,177.684dvh);aspect-ratio:1672/941;isolation:isolate}
+#room>img{display:block;width:100%;max-width:100%;height:auto;pointer-events:none}
+body:after{content:"";position:absolute;inset:0 0 auto;height:100dvh;background:linear-gradient(#10081bea,transparent 17%,transparent 81%,#12081bf2);pointer-events:none}
+header,footer{position:absolute;left:3%;right:3%;display:flex;align-items:center;gap:12px;z-index:2;pointer-events:none}
+header{top:max(20px,env(safe-area-inset-top))}
+footer{bottom:max(32px,env(safe-area-inset-bottom))}
+header button,footer button{pointer-events:auto}
+h1{font-size:clamp(23px,2.2vw,38px);margin:0 auto 0 0;letter-spacing:.09em;text-shadow:0 3px #491e22,0 0 10px #190d14;display:flex;align-items:center;gap:12px;font-weight:950}
+h1 svg{width:1.55em;height:1.55em;stroke:none;filter:drop-shadow(0 3px #311621)}
+.control,dialog{border:2px solid #f9cd89;background:#281925f7;box-shadow:0 0 0 3px #27131c,0 5px 0 3px #140b14;border-radius:8px}
+.control{display:flex;gap:9px;align-items:center;justify-content:center;padding:0 17px;height:44px;font-weight:700;letter-spacing:.04em}
+.control:hover,.control:focus-visible{background:#5e3232}
+.control:active{transform:translateY(3px)}
+#sound{width:44px;padding:0}
+#dice{background:#ffca74;color:#411d20;border-color:#fff1b9}
+#dice:hover{background:#ffdf93}
+#hint{display:flex;gap:10px;align-items:center;margin-right:auto;font-weight:650;text-shadow:0 2px 4px #13091b,0 0 10px black}
+#hint svg{color:#ffdc85}
+.spot{min-width:44px;min-height:44px;position:absolute;outline-offset:3px;border-radius:12px}
+.spot:focus-visible{outline:2px dashed #ffedb0}
+.spark,.dust{pointer-events:none;position:absolute;background:#fff9ce;clip-path:polygon(40% 0,60% 0,60% 25%,75% 25%,75% 40%,100% 40%,100% 60%,75% 60%,75% 75%,60% 75%,60% 100%,40% 100%,40% 75%,25% 75%,25% 60%,0 60%,0 40%,25% 40%,25% 25%,40% 25%)}
+.star{position:absolute;right:8%;top:8%;width:23px;height:23px;filter:drop-shadow(0 2px 1px #52251a) drop-shadow(0 0 5px #ffb329);animation:shine 3s infinite ease-in-out}
+.spark{inset:0}
+.star:after{content:"";position:absolute;right:-5px;top:-2px;width:5px;height:5px;background:#fff4a8}
+.dust{width:5px;height:5px;animation:drift 7s linear infinite}
+@keyframes drift{0%,100%{opacity:0}50%{opacity:.85}100%{transform:translate(30px,-90px)}}
+@keyframes shine{50%{transform:scale(.63);opacity:.68}}
+.spot:is(:hover,:focus-visible) .star{animation:none;transform:scale(1.35)}
+#label{position:fixed;pointer-events:none;z-index:4;padding:9px 15px;background:#fff0be;color:#3b1e29;border:3px solid #2c1621;border-radius:7px;box-shadow:0 3px #271420;font-weight:750;white-space:nowrap}
+dialog{width:min(425px,91vw);padding:22px;max-height:80dvh;color:#fff0cc;overflow:auto;scrollbar-width:thin}
+dialog::backdrop{background:#160b1d99;backdrop-filter:blur(4px)}
+h2{margin:0 0 16px;font-size:23px;letter-spacing:.05em}
+#close{float:right;font-size:28px;line-height:1;width:44px;height:44px}
+input{width:100%;padding:10px;background:#170f1b;border:1px solid #946346;border-radius:5px;margin-bottom:12px}
+a{display:flex;align-items:center;text-decoration:none;padding:12px 5px;gap:13px;border-top:1px dashed #8d6045}
+a:hover,a:focus-visible{background:#573034}
+small{display:block;color:#deb99b;margin-top:4px;font-size:13px}
+a:after{content:'↗';margin-left:auto;color:#ffd070;font-size:21px}
+.thumb{background:url(shop.png);width:52px;height:52px;flex:none;border:1px solid #d49761;border-radius:6px}
+.mobile{display:none}
+@media(max-aspect-ratio:1672/941){.mobile{display:inline}.desktop{display:none}}
+@media(max-width:650px){
+header,footer{left:15px;right:15px;gap:10px}
+.control{padding:0 10px;height:44px;font-size:14px;gap:6px}
+#sound{width:44px}
+h1{font-size:20px;gap:6px}
+#hint{font-size:13px;gap:5px}
+#room{width:max(100%,177.684dvh)}
+}
+@media(max-height:520px){header{top:9px}footer{bottom:24px}.control{height:44px;font-size:14px}h1{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.dust{display:none}}
+.sign{position:relative;z-index:1;text-align:center;margin:-18px 0 0;font:11px/18px system-ui;color:#ffebce}
+@media(max-width:370px){h1{font-size:17px}h1 svg{display:none}.control{padding:0 7px}#hint{font-size:12px}}
+</style>
+<main><div id="room"><img src="shop.png" alt="黄昏时的杂货铺，窗边睡着一只橘猫，木架上摆满了旧玩具"></div></main>
+<header>
+<h1><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#432131" d="M2 2h20v4h2v7h-2v10H2V13H0V6h2z"/><path fill="#ffc36c" d="M4 4h16v17H4z"/><path fill="#663345" d="M6 13h5v8H6zM13 13h5v5h-5z"/><path fill="#9ce2d8" d="M14 14h3v3h-3z"/><path fill="#f96643" d="M4 4h16v3h2v4H2V7h2z"/><path fill="#fff0b6" d="M7 4h3v7H6V7h1zM14 4h3v3h1v4h-4z"/></svg>数字杂货铺</h1>
+<button id="sound" class="control" aria-label="音效" aria-pressed="false" title="开启音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<button id="catalog" class="control"><svg viewBox="0 0 24 24"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>项目目录</button>
+</header>
+<footer>
+<div id="hint"><svg viewBox="0 0 24 24"><path d="M10 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM19 2v6m-3-3h6"/></svg><span class="desktop">点击发光的物件，发现项目</span><span class="mobile">左右滑动 · 点击物件</span></div>
+<button id="dice" class="control"><svg viewBox="0 0 24 24" style="transform:rotate(-12deg)"><rect x="3" y="3" width="18" height="18" rx="3"/><path stroke-width="3" d="M7 8h2m6 8h2m-6-4h2"/></svg>随便逛逛</button>
+</footer>
+<div id="label" role="status" hidden></div>
+<dialog><button id="close" aria-label="关闭">×</button><h2></h2><input type="search" placeholder="搜索项目或物件…" aria-label="搜索项目或物件"><div id="list"></div></dialog>
+<p class="sign">© 2026 swt · AI 辅助生成</p>
+<script src="shop.js"></script>
+</html>
