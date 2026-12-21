@@ -71,7 +71,7 @@ $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()}
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open){e.preventDefault();show('项目目录 · '+all.length);search.focus()}})
 let last
-$('#dice').onclick=()=>{
+function unwrapGift(){
  const pool=all.filter(v=>v!==last&&v.p[0]!=='projects')
  last=pool[Math.floor(Math.random()*pool.length)]
  show('抽到了「'+last.item[0]+'」',[last])
@@ -79,15 +79,14 @@ $('#dice').onclick=()=>{
 let pets=0
 const extras=[
  ['摸摸店长',85,507,170,90,()=>['喵？','呼噜噜……','店长翻了个身。','今天也不营业，喵。'][pets++%4]],
- ['按一下铃',1383,724,89,64,()=>audible?'叮咚！':'叮咚！右上角可以打开音效'],
- ['拆礼物',141,659,181,105,()=>$('#dice').click()]
+ ['按一下铃',1383,724,89,64,()=>audible?'叮咚！':'叮咚！右下角可以打开音效'],
+ ['拆礼物',141,659,181,105,unwrapGift]
 ]
 for(const [i,item] of [...items,...extras].entries()){
  const [name,x,y,w,h,data]=item,b=document.createElement('button'),project=Array.isArray(data)
  const title=project?name+' · '+(data.length>1?data.length+' 个项目':data[0][1]):name
  b.className='spot';b.setAttribute('aria-label',title)
- Object.assign(b.style,{left:x/16.72+'%',top:y/9.41+'%',width:w/16.72+'%',height:h/9.41+'%'})
- if(project)b.innerHTML='<span class="star" style="animation-delay:-'+(i*.37)+'s"><i class="spark"></i></span>'
+ mountSprite(b,name,i)
  b.onpointerenter=e=>{if(e.pointerType==='mouse')tip(b,title)}
  b.onpointerleave=()=>{if(!timer)hide()}
  b.onfocus=()=>{if(b.matches(':focus-visible'))tip(b,title)}
@@ -103,7 +102,7 @@ for(let i=0;i<36;i++){
  Object.assign(d.style,{left:Math.random()*98+'%',top:Math.random()*93+6+'%',animationDelay:-Math.random()*7+'s'})
  room.append(d)
 }
-function center(){main.scrollLeft=(room.offsetWidth-innerWidth)*.5;main.scrollTop=(room.offsetHeight-innerHeight)*.5;hide()}
+function center(){main.scrollLeft=(room.offsetWidth-innerWidth)*(innerWidth/innerHeight>1.4 ? .36 : .5);main.scrollTop=(room.offsetHeight-innerHeight)*.5;hide()}
 center();window.onresize=center
 search.onkeydown=e=>{
  if(e.key==='Escape'){e.preventDefault();modal.close()}
