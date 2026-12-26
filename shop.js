@@ -181,7 +181,7 @@ function fallback(){
 }
 const shelves=$('#room img'), art=new Image()
 art.onerror=shelves.onerror=fallback
-art.src='shop.png'
+art.src='shop.webp'
 if(typeof mountSprite!=='function'||(shelves.complete&&!shelves.naturalWidth)) fallback()
 search.onkeydown=e=>{
   if(e.isComposing) return
