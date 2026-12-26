@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="像素风互动项目导航，点击杂货铺里的物件浏览校园工具、数学实验、物理仿真和小游戏。">
+<link rel="preload" href="shop.png" as="image">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./shop-icon.svg">
 <title>数字杂货铺 · swt</title>
 <style>
@@ -55,9 +56,14 @@ h1{font-size:20px;gap:6px}
 @media(max-height:520px){header{top:9px}.control{height:44px;font-size:14px}h1{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.dust{display:none}}
 @media(max-width:370px){h1{font-size:17px}h1 svg{display:none}.control{padding:0 7px}}
+#swipe{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#281925dd;padding:8px 14px;border-radius:18px;font-size:13px;white-space:nowrap;pointer-events:none}
+dialog footer{margin-top:18px;font-size:12px;color:#d6b497;text-align:center}
+dialog input{font-size:16px;min-height:44px}
+#back{min-height:44px;color:#ffd070}
+.no-art .thumb{display:none}
 </style>
 <link rel="stylesheet" href="layers.css">
-<main><div id="room"><img src="shelves.png" alt="黄昏时的杂货铺，窗边睡着一只橘猫，木架上摆满了旧玩具"></div></main>
+<main><div id="room"><img width="1672" height="941" fetchpriority="high" src="shelves.png" alt="黄昏时的杂货铺，窗边睡着一只橘猫，木架上摆满了旧玩具"></div></main>
 <header>
 <h1><svg viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#432131" d="M2 2h20v4h2v7h-2v10H2V13H0V6h2z"/><path fill="#ffc36c" d="M4 4h16v17H4z"/><path fill="#663345" d="M6 13h5v8H6zM13 13h5v5h-5z"/><path fill="#9ce2d8" d="M14 14h3v3h-3z"/><path fill="#f96643" d="M4 4h16v3h2v4H2V7h2z"/><path fill="#fff0b6" d="M7 4h3v7H6V7h1zM14 4h3v3h1v4h-4z"/></svg>数字杂货铺</h1>
 </header>
@@ -65,8 +71,16 @@ h1{font-size:20px;gap:6px}
 <button id="sound" class="control" aria-label="音效" aria-pressed="false" title="开启音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 9l6 6m0-6-6 6"/></svg></button>
 <button id="catalog" class="control"><svg viewBox="0 0 24 24"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>项目目录</button>
 </nav>
+<div id="swipe" hidden>← 左右滑动，逛逛货架 →</div>
 <div id="label" role="status" hidden></div>
-<dialog><button id="close" aria-label="关闭">×</button><h2></h2><input type="search" placeholder="搜索项目或物件…" aria-label="搜索项目或物件"><div id="list"></div></dialog>
+<dialog aria-labelledby="catalog-title">
+  <button id="close" aria-label="关闭">×</button>
+  <h2 id="catalog-title"></h2>
+  <input type="search" placeholder="搜索项目或物件…" aria-label="搜索项目或物件">
+  <div id="list"></div>
+  <button id="back" hidden>← 全部项目</button>
+  <footer>© 2026 swt · AI 辅助生成</footer>
+</dialog>
 <script src="layers.js"></script>
 <script src="shop.js"></script>
 </html>

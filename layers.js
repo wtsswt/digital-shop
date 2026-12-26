@@ -16,11 +16,16 @@ const outlines={
  按一下铃:'1391 779 1398 762 1398 746 1408 736 1420 732 1422 723 1430 723 1432 732 1447 738 1457 749 1457 763 1464 777 1456 783 1397 783',
  拆礼物:'167 677 214 672 224 660 251 668 266 661 272 670 320 673 320 750 252 766 210 759 210 780 53 790 54 743 105 737 105 719 155 713 169 717'
 }
-function mountSprite(b,name,index){
+function bounds(name){
  const pts=outlines[name].split(' ').map(Number)
  const xs=pts.filter((_,i)=>!(i%2)),ys=pts.filter((_,i)=>i%2)
  const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y
- const depth=index<4||index===12?1:index<8?2:3
+ return {x,y,w,h,pts,xs,ys}
+}
+
+function mountSprite(b,name){
+ const {x,y,w,h,pts,xs,ys}=bounds(name)
+ const depth=name==='摸摸店长'||y<300?1:y<510?2:3
  Object.assign(b.style,{left:x/16.72+'%',top:y/9.41+'%',width:w/16.72+'%',height:h/9.41+'%'})
  b.dataset.depth=depth
  const model=document.createElement('span'),skin=document.createElement('span')
